@@ -1,0 +1,14 @@
+target/
+data/
+*.mv.db
+*.trace.db
+*.log
+.env
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+Thumbs.db
