@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MovieDB · Film catalogue</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalogue.js" defer></script>
+</head>
+<body>
+  <header>
+    <span class="logo"><svg width="31" height="30" viewBox="0 0 32 30" aria-hidden="true"><path fill="currentColor" d="M0 6L29 0l1 7-30 6zM1 14h30v15H1z"/><path stroke="#fffcf7" stroke-width="3" d="M6 4l5 7m5-9 5 7M5 21h16"/></svg> MovieDB</span>
+    <a href="/api/movies" target="_blank" rel="noopener">View JSON</a>
+  </header>
+  <main>
+    <div class="headline">
+      <h1>Film catalogue<span>.</span></h1>
+      <button id="add">＋ Add movie</button>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" maxlength="150" placeholder="Search titles or directors" aria-label="Search titles or directors">
+      <span id="count" role="status"></span>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <section id="list" aria-label="Movies"></section>
+    <div id="empty" hidden>
+      <div class="film" aria-hidden="true">35<span>mm</span></div>
+      <h2 id="emptyTitle">Your catalogue is empty</h2>
+      <p id="emptyText">Add your first film or try the catalogue with three fictional entries.</p>
+      <button id="sample" class="light">Load sample movies</button>
+    </div>
+    <nav hidden aria-label="Pagination">
+      <button id="prev" class="light">Previous</button>
+      <span id="page"></span>
+      <button id="next" class="light">Next</button>
+    </nav>
+  </main>
+  <dialog aria-labelledby="heading" id="editor">
+    <form>
+      <h2 id="heading">Add movie</h2>
+      <label>Title<input name="title" required maxlength="150" autofocus></label>
+      <label>Director<input name="director" required maxlength="100"></label>
+      <label>Genre<input name="genre" required maxlength="60" placeholder="Drama"></label>
+      <div class="pair">
+        <label>Release year<input name="releaseYear" required type="number" min="1888" max="2100"></label>
+        <label>Rating out of 10<input name="rating" required type="number" min="0" max="10" step="0.1"></label>
+      </div>
+      <p id="warning" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="remove" class="light">Delete</button>
+        <button type="button" id="cancel" class="light">Cancel</button>
+        <button id="save">Save movie</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
